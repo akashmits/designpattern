@@ -1,0 +1,41 @@
+For adding additional services like insurance, navigation, roadside assistance, etc., to a reservation.
+
+
+decorator Design Pattern — Car Rental Service
+
+Purpose:
+For adding additional services like insurance, navigation, roadside assistance, etc., to a reservation.
+
+Existing interface:
+
+public interface RentalService {
+    double cost();
+    String description();
+}
+
+Requirements:
+
+1. BasicRental — concrete base implementation of RentalService
+   - Constructor takes: double baseCost, String carModel
+   - cost() returns baseCost
+   - description() returns "Basic rental for <carModel>"
+
+2. RentalDecorator — abstract class implementing RentalService
+   - Holds a RentalService reference (the wrapped component)
+   - Constructor takes RentalService
+   - Delegates cost() and description() to the wrapped service
+
+3. Concrete decorators (each extends RentalDecorator):
+   - InsuranceDecorator            — adds insurance cost, appends ", with insurance"
+   - NavigationDecorator           — adds GPS/navigation cost, appends ", with navigation"
+   - RoadsideAssistanceDecorator   — adds roadside assistance cost, appends ", with roadside assistance"
+
+4. Decorators must be composable/nestable, e.g.:
+   new InsuranceDecorator(new NavigationDecorator(new BasicRental(50.0, "Toyota Camry")))
+
+5. Main class demonstrating usage:
+   - Create a BasicRental
+   - Wrap it with one or more decorators
+   - Print final cost() and description()
+
+Package: com.springboot.interview.basic.llddesignpattern.decoratorpattern

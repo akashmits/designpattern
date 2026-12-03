@@ -1,0 +1,29 @@
+I need to design Observer design pattern for order update. below are the details:
+
+This is MVP: use java framework, and keep every thing in inmemory.
+
+Four phases:
+1: Requirement gathering phase
+2: plan phase
+3: implementation phase
+4: unit test phase
+5: integration test phse
+6: review phase
+7: release preparation document phase
+8: low environment
+9: rollout via canary deployment
+
+
+OrderUpdateProcessor -> PAID
+    InventoryManager
+    InvoiceGenerator
+    FraudCheck
+
+ if anything fail, then Inventory, invoice, fraud, orderupdation will be rollback
+
+ failure synerio:
+ inventory outofstock
+ invoice generation fail
+ suspecious transaction
+
+ all the synerio txn will be rollback, we need to follow all steps will be done or no steps will be done
