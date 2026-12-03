@@ -1,0 +1,11 @@
+#Observer vs Publish-Subscribe: What's the Difference?
+Observer and Publish-Subscribe are two closely related but architecturally distinct patterns.
+The Observer pattern creates a direct relationship between a subject and its observers — the subject owns the subscriber list and notifies them directly.
+Publish-Subscribe introduces an event bus intermediary, so publishers and subscribers have no knowledge of each other.
+Both patterns are illustrated with a real-time stock dashboard example using JavaScript.
+The post covers where each pattern appears in practice (React state management, browser Observer APIs, micro-frontends, cross-component communication), warns about memory leaks from forgotten unsubscriptions, and provides a decision table to help choose between them
+
+
+
+• If the publisher must wait for listeners to finish, share live object references, or abort on a listener's failure, use Observer.
+• If the publisher simply announces "this happened" and does not care who reacts or when, use Pub-Sub.
